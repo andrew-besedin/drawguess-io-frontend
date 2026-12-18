@@ -5,7 +5,7 @@ import { mainFont } from '../styles/fonts';
 import '../styles/globals.scss';
 
 export const metadata: Metadata = {
-	title: 'DrawGuess',
+	title: 'DrawGuess.io',
 	description: 'Игра в «Крокодил» с рисованием',
 };
 

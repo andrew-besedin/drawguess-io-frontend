@@ -1,0 +1,10 @@
+import { ButtonHTMLAttributes } from 'react';
+import styles from './Button.module.scss';
+
+export function Button({
+	type = 'button',
+	className,
+	...props
+}: ButtonHTMLAttributes<HTMLButtonElement>) {
+	return <button type={type} className={`${styles.button} ${className ?? ''}`} {...props} />;
+}
