@@ -1,0 +1,10 @@
+.error {
+	width: 560px;
+	max-width: 100%;
+	padding: 12px 16px;
+	color: var(--color-error);
+	text-align: center;
+	background-color: var(--color-surface);
+	border: 2px solid var(--color-error);
+	border-radius: var(--radius-md);
+}

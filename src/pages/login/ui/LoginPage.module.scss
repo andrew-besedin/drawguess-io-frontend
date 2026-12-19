@@ -1,0 +1,30 @@
+.page {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 24px;
+	padding: 48px 16px;
+}
+
+.alternatives {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 560px;
+	max-width: 100%;
+}
+
+.divider {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--color-text-secondary);
+
+	&::before,
+	&::after {
+		content: '';
+		flex: 1;
+		height: 2px;
+		background-color: var(--color-accent);
+	}
+}

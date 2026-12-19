@@ -1,10 +1,16 @@
 import { ButtonHTMLAttributes } from 'react';
 import styles from './Button.module.scss';
 
-export function Button({
-	type = 'button',
-	className,
-	...props
-}: ButtonHTMLAttributes<HTMLButtonElement>) {
-	return <button type={type} className={`${styles.button} ${className ?? ''}`} {...props} />;
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+	variant?: 'primary' | 'secondary';
+}
+
+export function Button({ type = 'button', variant = 'primary', className, ...props }: ButtonProps) {
+	return (
+		<button
+			type={type}
+			className={`${styles.button} ${variant === 'secondary' ? styles.secondary : ''} ${className ?? ''}`}
+			{...props}
+		/>
+	);
 }

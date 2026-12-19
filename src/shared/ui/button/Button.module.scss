@@ -32,3 +32,13 @@
 		cursor: not-allowed;
 	}
 }
+
+.secondary {
+	padding: 12px 22px;
+	background-color: var(--color-surface);
+	border: 2px solid var(--color-accent);
+
+	&:hover:not(:disabled) {
+		background-color: var(--color-muted);
+	}
+}

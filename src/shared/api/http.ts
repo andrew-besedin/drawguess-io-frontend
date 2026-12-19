@@ -20,12 +20,14 @@ interface RawResponse {
 	body: ApiResponse<unknown>;
 }
 
+export const API_BASE_PATH = '/api/v1';
+
 const REFRESH_PATH = '/auth/refresh';
 
 const INVALID_RESPONSE = { success: false, error: { code: 'INVALID_RESPONSE' } } as const;
 
 const client = axios.create({
-	baseURL: '/api/v1',
+	baseURL: API_BASE_PATH,
 	withCredentials: true,
 	validateStatus: () => true,
 });
