@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ChangeEvent, FormEvent, useState } from 'react';
-import { Button, Input } from '@/shared/ui';
+import { ChangeEvent, SubmitEvent, useState } from 'react';
+import { Button, Card, Input } from '@/shared/ui';
 import { useRegister } from '../controller/register.controller';
 import type { RegisterField, RegisterForm as RegisterFormValues } from '../model/register-form';
 import styles from './RegisterForm.module.scss';
@@ -16,14 +16,14 @@ export function RegisterForm() {
 	const handleChange = (field: RegisterField) => (event: ChangeEvent<HTMLInputElement>) =>
 		setForm((prev) => ({ ...prev, [field]: event.target.value }));
 
-	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		mutate(form);
 	};
 
 	if (data?.status === 'success') {
 		return (
-			<div className={styles.success}>
+			<Card>
 				<p className={styles.successTitle}>Почти готово!</p>
 				<p>
 					Мы отправили письмо на <b>{data.email}</b>. Перейдите по ссылке из письма, чтобы
@@ -32,7 +32,7 @@ export function RegisterForm() {
 				<Link href="/login" className={styles.link}>
 					Перейти ко входу
 				</Link>
-			</div>
+			</Card>
 		);
 	}
 
