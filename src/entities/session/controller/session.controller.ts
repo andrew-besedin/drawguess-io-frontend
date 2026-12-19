@@ -5,7 +5,8 @@ import { sessionService } from '../service/session.service';
 export const sessionQueryKey = ['session'] as const;
 
 export type SessionControllerDTO =
-	| { status: 'authorized'; displayName: string }
+	| { status: 'user'; displayName: string }
+	| { status: 'guest'; displayName: string }
 	| { status: 'anonymous' }
 	| { status: 'unavailable'; message: string };
 
@@ -20,7 +21,7 @@ export async function getSessionController(): Promise<SessionControllerDTO> {
 		return { status: 'anonymous' };
 	}
 
-	return { status: 'authorized', displayName: res.data.displayName };
+	return { status: res.data.kind, displayName: res.data.displayName };
 }
 
 export function useSession() {

@@ -1,8 +1,8 @@
 import { sessionApi } from '../api/session.api';
-import type { User } from '../model/types';
+import type { Identity } from '../model/types';
 
 export type GetSessionServiceResult =
-	{ success: true; data: User | null } | { success: false; error: string };
+	{ success: true; data: Identity | null } | { success: false; error: string };
 
 export const sessionService = {
 	async getSession(): Promise<GetSessionServiceResult> {

@@ -1,3 +1,3 @@
 export { useSession, sessionQueryKey } from './controller/session.controller';
 export type { SessionControllerDTO } from './controller/session.controller';
-export type { User } from './model/types';
+export type { Guest, Identity, User } from './model/types';
