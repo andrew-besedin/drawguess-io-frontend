@@ -8,7 +8,12 @@ export type LoginFieldErrors = Partial<Record<LoginField, string>>;
 
 export type LoginControllerDTO =
 	| { status: 'success' }
-	| { status: 'error'; fieldErrors: LoginFieldErrors; formError: string | null };
+	| {
+			status: 'error';
+			fieldErrors: LoginFieldErrors;
+			formError: string | null;
+			canResendVerification: boolean;
+	  };
 
 const LOGIN_FIELD_ERRORS: Record<string, { field: LoginField; message: string }> = {
 	INVALID_EMAIL: { field: 'email', message: 'Введите корректный адрес почты' },
@@ -17,8 +22,7 @@ const LOGIN_FIELD_ERRORS: Record<string, { field: LoginField; message: string }>
 
 const LOGIN_FORM_ERRORS: ErrorMessages = {
 	INVALID_CREDENTIALS: 'Неверная почта или пароль',
-	EMAIL_NOT_VERIFIED:
-		'Почта не подтверждена. Перейдите по ссылке из письма, которое мы отправили при регистрации.',
+	EMAIL_NOT_VERIFIED: 'Почта не подтверждена. Перейдите по ссылке из письма или запросите новое.',
 	TOO_MANY_REQUESTS: 'Слишком много неудачных попыток. Попробуйте снова через 15 минут.',
 };
 
@@ -42,7 +46,12 @@ export async function loginController(form: LoginForm): Promise<LoginControllerD
 		}
 	}
 
-	return { status: 'error', fieldErrors, formError };
+	return {
+		status: 'error',
+		fieldErrors,
+		formError,
+		canResendVerification: res.error.includes('EMAIL_NOT_VERIFIED'),
+	};
 }
 
 export function useLogin() {

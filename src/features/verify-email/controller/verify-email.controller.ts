@@ -8,7 +8,7 @@ export type VerifyEmailControllerDTO =
 	| { status: 'failed'; message: string };
 
 const INVALID_LINK_MESSAGE =
-	'Ссылка недействительна или уже использована. Если вы уже подтвердили почту, просто войдите в аккаунт.';
+	'Ссылка недействительна, устарела или уже использована. Если вы уже подтвердили почту, просто войдите в аккаунт, иначе запросите новое письмо.';
 
 export async function verifyEmailController(
 	token: string | null,

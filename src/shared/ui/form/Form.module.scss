@@ -6,7 +6,7 @@
 	max-width: 100%;
 }
 
-.formError {
+.error {
 	color: var(--color-error);
 	text-align: center;
 }
@@ -14,19 +14,4 @@
 .footer {
 	text-align: center;
 	color: var(--color-text-secondary);
-}
-
-.link {
-	color: var(--color-text);
-	text-decoration: underline;
-	text-underline-offset: 3px;
-
-	&:hover {
-		color: var(--color-primary-hover);
-	}
-}
-
-.successTitle {
-	font-size: 26px;
-	font-weight: 700;
 }

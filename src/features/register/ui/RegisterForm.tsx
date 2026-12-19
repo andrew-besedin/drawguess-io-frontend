@@ -1,11 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { ChangeEvent, SubmitEvent, useState } from 'react';
-import { Button, Card, Input } from '@/shared/ui';
+import { Button, Card, CardTitle, Form, FormError, FormFooter, Input, TextLink } from '@/shared/ui';
 import { useRegister } from '../controller/register.controller';
 import type { RegisterField, RegisterForm as RegisterFormValues } from '../model/register-form';
-import styles from './RegisterForm.module.scss';
 
 const INITIAL_FORM: RegisterFormValues = { email: '', displayName: '', password: '' };
 
@@ -24,14 +22,12 @@ export function RegisterForm() {
 	if (data?.status === 'success') {
 		return (
 			<Card>
-				<p className={styles.successTitle}>Почти готово!</p>
+				<CardTitle>Почти готово!</CardTitle>
 				<p>
 					Мы отправили письмо на <b>{data.email}</b>. Перейдите по ссылке из письма, чтобы
 					подтвердить почту, а затем войдите в аккаунт.
 				</p>
-				<Link href="/login" className={styles.link}>
-					Перейти ко входу
-				</Link>
+				<TextLink href="/login">Перейти ко входу</TextLink>
 			</Card>
 		);
 	}
@@ -40,7 +36,7 @@ export function RegisterForm() {
 	const formError = data?.status === 'error' ? data.formError : null;
 
 	return (
-		<form className={styles.form} onSubmit={handleSubmit} noValidate>
+		<Form onSubmit={handleSubmit}>
 			<Input
 				label="Почта"
 				placeholder="Почта"
@@ -70,20 +66,13 @@ export function RegisterForm() {
 				error={fieldErrors.password}
 				disabled={isPending}
 			/>
-			{formError && (
-				<p className={styles.formError} role="alert">
-					{formError}
-				</p>
-			)}
+			<FormError>{formError}</FormError>
 			<Button type="submit" disabled={isPending}>
 				{isPending ? 'Регистрация…' : 'Зарегистрироваться'}
 			</Button>
-			<p className={styles.footer}>
-				Уже есть аккаунт?{' '}
-				<Link href="/login" className={styles.link}>
-					Войти
-				</Link>
-			</p>
-		</form>
+			<FormFooter>
+				Уже есть аккаунт? <TextLink href="/login">Войти</TextLink>
+			</FormFooter>
+		</Form>
 	);
 }

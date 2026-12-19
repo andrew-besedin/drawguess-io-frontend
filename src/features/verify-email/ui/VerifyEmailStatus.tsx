@@ -1,8 +1,7 @@
 'use client';
 
-import { Button, ButtonLink, Card } from '@/shared/ui';
+import { Button, ButtonLink, Card, CardTitle, TextLink } from '@/shared/ui';
 import { useVerifyEmail } from '../controller/verify-email.controller';
-import styles from './VerifyEmailStatus.module.scss';
 
 export function VerifyEmailStatus({ token }: { token: string | null }) {
 	const { data, isFetching, refetch } = useVerifyEmail(token);
@@ -10,7 +9,7 @@ export function VerifyEmailStatus({ token }: { token: string | null }) {
 	if (!data) {
 		return (
 			<Card role="status">
-				<p className={styles.title}>Подтверждаем почту…</p>
+				<CardTitle>Подтверждаем почту…</CardTitle>
 			</Card>
 		);
 	}
@@ -19,7 +18,7 @@ export function VerifyEmailStatus({ token }: { token: string | null }) {
 		case 'verified':
 			return (
 				<Card>
-					<p className={styles.title}>Почта подтверждена!</p>
+					<CardTitle>Почта подтверждена!</CardTitle>
 					<p>Теперь можно войти в аккаунт.</p>
 					<ButtonLink href="/login">Войти</ButtonLink>
 				</Card>
@@ -27,15 +26,16 @@ export function VerifyEmailStatus({ token }: { token: string | null }) {
 		case 'invalid-link':
 			return (
 				<Card>
-					<p className={styles.title}>Не удалось подтвердить почту</p>
+					<CardTitle>Не удалось подтвердить почту</CardTitle>
 					<p>{data.message}</p>
 					<ButtonLink href="/login">Войти</ButtonLink>
+					<TextLink href="/resend-verification">Отправить письмо ещё раз</TextLink>
 				</Card>
 			);
 		default:
 			return (
 				<Card>
-					<p className={styles.title}>Не удалось подтвердить почту</p>
+					<CardTitle>Не удалось подтвердить почту</CardTitle>
 					<p role="alert">{data.message}</p>
 					<Button onClick={() => refetch()} disabled={isFetching}>
 						{isFetching ? 'Повторяем…' : 'Повторить'}

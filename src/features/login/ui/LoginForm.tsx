@@ -1,12 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChangeEvent, SubmitEvent, useState } from 'react';
-import { Button, Input } from '@/shared/ui';
+import { Button, Form, FormError, FormFooter, Input, TextLink } from '@/shared/ui';
 import { useLogin } from '../controller/login.controller';
 import type { LoginField, LoginForm as LoginFormValues } from '../model/login-form';
-import styles from './LoginForm.module.scss';
 
 const INITIAL_FORM: LoginFormValues = { email: '', password: '' };
 
@@ -16,8 +14,7 @@ export function LoginForm() {
 	const { mutate, isPending, data } = useLogin();
 
 	const isBusy = isPending || data?.status === 'success';
-	const fieldErrors = data?.status === 'error' ? data.fieldErrors : {};
-	const formError = data?.status === 'error' ? data.formError : null;
+	const error = data?.status === 'error' ? data : null;
 
 	const handleChange = (field: LoginField) => (event: ChangeEvent<HTMLInputElement>) =>
 		setForm((prev) => ({ ...prev, [field]: event.target.value }));
@@ -34,7 +31,7 @@ export function LoginForm() {
 	};
 
 	return (
-		<form className={styles.form} onSubmit={handleSubmit} noValidate>
+		<Form onSubmit={handleSubmit}>
 			<Input
 				label="Почта"
 				placeholder="Почта"
@@ -42,7 +39,7 @@ export function LoginForm() {
 				autoComplete="email"
 				value={form.email}
 				onChange={handleChange('email')}
-				error={fieldErrors.email}
+				error={error?.fieldErrors.email}
 				disabled={isBusy}
 			/>
 			<Input
@@ -52,23 +49,24 @@ export function LoginForm() {
 				autoComplete="current-password"
 				value={form.password}
 				onChange={handleChange('password')}
-				error={fieldErrors.password}
+				error={error?.fieldErrors.password}
 				disabled={isBusy}
 			/>
-			{formError && (
-				<p className={styles.formError} role="alert">
-					{formError}
-				</p>
+			<FormError>{error?.formError}</FormError>
+			{error?.canResendVerification && (
+				<FormFooter>
+					<TextLink href="/resend-verification">Отправить письмо ещё раз</TextLink>
+				</FormFooter>
 			)}
 			<Button type="submit" disabled={isBusy}>
 				{isBusy ? 'Входим…' : 'Войти'}
 			</Button>
-			<p className={styles.footer}>
-				Нет аккаунта?{' '}
-				<Link href="/register" className={styles.link}>
-					Зарегистрироваться
-				</Link>
-			</p>
-		</form>
+			<FormFooter>
+				<TextLink href="/forgot-password">Забыли пароль?</TextLink>
+			</FormFooter>
+			<FormFooter>
+				Нет аккаунта? <TextLink href="/register">Зарегистрироваться</TextLink>
+			</FormFooter>
+		</Form>
 	);
 }

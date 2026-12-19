@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { VerifyEmailStatus } from '@/features/verify-email';
-import { Logo } from '@/shared/ui';
-import styles from './VerifyEmailPage.module.scss';
+import { AuthLayout } from '@/shared/ui';
 
 export const metadata: Metadata = {
 	title: 'Подтверждение почты — DrawGuess.io',
@@ -15,9 +14,8 @@ export async function VerifyEmailPage({ searchParams }: VerifyEmailPageProps) {
 	const { token } = await searchParams;
 
 	return (
-		<main className={styles.page}>
-			<Logo />
+		<AuthLayout>
 			<VerifyEmailStatus token={typeof token === 'string' ? token : null} />
-		</main>
+		</AuthLayout>
 	);
 }
