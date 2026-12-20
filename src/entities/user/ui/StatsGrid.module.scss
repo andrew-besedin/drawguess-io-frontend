@@ -1,0 +1,30 @@
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 12px;
+	width: 100%;
+	margin: 0;
+}
+
+.item {
+	display: flex;
+	flex-direction: column-reverse;
+	align-items: center;
+	gap: 4px;
+	padding: 16px 12px;
+	background-color: var(--color-surface);
+	border: 2px solid var(--color-accent);
+	border-radius: var(--radius-md);
+}
+
+.label {
+	font-size: 15px;
+	color: var(--color-text-secondary);
+	text-align: center;
+}
+
+.value {
+	margin: 0;
+	font-size: 32px;
+	font-weight: 700;
+}

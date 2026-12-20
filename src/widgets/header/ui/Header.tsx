@@ -9,18 +9,31 @@ import styles from './Header.module.scss';
 
 export function Header() {
 	const { data } = useSession();
+	const leaderboardLink = <TextLink href="/leaderboard">Рейтинг</TextLink>;
 
 	if (!data) {
-		return <header className={styles.header} />;
+		return <header className={styles.header}>{leaderboardLink}</header>;
 	}
 
 	if (data.status === 'user' || data.status === 'guest') {
 		return (
 			<header className={styles.header}>
+				{leaderboardLink}
 				<div className={styles.profile}>
 					<Image src={avatarImage} alt="" className={styles.avatar} />
-					<span className={styles.name}>{data.displayName}</span>
-					{data.status === 'guest' && <span className={styles.note}>(гость)</span>}
+					{data.status === 'user' ? (
+						<TextLink
+							href={`/users/${encodeURIComponent(data.displayName)}`}
+							className={styles.name}
+						>
+							{data.displayName}
+						</TextLink>
+					) : (
+						<>
+							<span className={styles.name}>{data.displayName}</span>
+							<span className={styles.note}>(гость)</span>
+						</>
+					)}
 				</div>
 				{data.status === 'user' ? (
 					<LogoutButton />
@@ -33,6 +46,7 @@ export function Header() {
 
 	return (
 		<header className={styles.header}>
+			{leaderboardLink}
 			<TextLink href="/login">Войти</TextLink>
 		</header>
 	);
