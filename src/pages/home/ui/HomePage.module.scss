@@ -6,6 +6,12 @@
 	max-width: 100%;
 }
 
+.guestName {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
 .prompt {
 	font-size: 24px;
 	font-weight: 700;

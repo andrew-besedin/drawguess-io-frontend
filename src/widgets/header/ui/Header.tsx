@@ -39,11 +39,8 @@ export function Header() {
 						</>
 					)}
 				</div>
-				{data.status === 'user' ? (
-					<LogoutButton />
-				) : (
-					<TextLink href={loginHref}>Войти</TextLink>
-				)}
+				{data.status === 'guest' && <TextLink href={loginHref}>Войти</TextLink>}
+				<LogoutButton />
 			</header>
 		);
 	}

@@ -5,6 +5,7 @@ import { CreateRoomButton } from '@/features/create-room';
 import { GuestLoginForm } from '@/features/guest-login';
 import { JoinRoomForm } from '@/features/join-room';
 import { Button, Card, CardTitle, Divider, FormFooter, TextLink } from '@/shared/ui';
+import { GuestName } from './GuestName';
 import styles from './HomePage.module.scss';
 
 export function HomeActions() {
@@ -43,6 +44,12 @@ export function HomeActions() {
 		default:
 			return (
 				<div className={styles.actions}>
+					{data.status === 'guest' && (
+						<>
+							<GuestName displayName={data.displayName} />
+							<Divider>и</Divider>
+						</>
+					)}
 					<CreateRoomButton />
 					<Divider>или</Divider>
 					<JoinRoomForm />

@@ -4,15 +4,33 @@ import { SubmitEvent, useState } from 'react';
 import { Button, Form, FormError, Input } from '@/shared/ui';
 import { useGuestLogin } from '../controller/guest-login.controller';
 
-export function GuestLoginForm() {
-	const [displayName, setDisplayName] = useState('');
+interface GuestLoginFormProps {
+	initialDisplayName?: string;
+	submitLabel?: string;
+	pendingLabel?: string;
+	onSuccess?: () => void;
+}
+
+export function GuestLoginForm({
+	initialDisplayName = '',
+	submitLabel = 'Играть как гость',
+	pendingLabel = 'Входим…',
+	onSuccess,
+}: GuestLoginFormProps) {
+	const [displayName, setDisplayName] = useState(initialDisplayName);
 	const { mutate, isPending, data } = useGuestLogin();
 
 	const error = data?.status === 'error' ? data : null;
 
 	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		mutate(displayName);
+		mutate(displayName, {
+			onSuccess: (result) => {
+				if (result.status === 'success') {
+					onSuccess?.();
+				}
+			},
+		});
 	};
 
 	return (
@@ -28,7 +46,7 @@ export function GuestLoginForm() {
 			/>
 			<FormError>{error?.formError}</FormError>
 			<Button type="submit" disabled={isPending}>
-				{isPending ? 'Входим…' : 'Играть как гость'}
+				{isPending ? pendingLabel : submitLabel}
 			</Button>
 		</Form>
 	);
