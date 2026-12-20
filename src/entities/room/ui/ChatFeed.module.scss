@@ -1,0 +1,36 @@
+.feed {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 4px;
+	min-height: 0;
+	padding: 0;
+	margin: 0;
+	overflow-y: auto;
+	list-style: none;
+	overflow-wrap: anywhere;
+}
+
+.message {
+	padding: 2px 0;
+}
+
+.system {
+	padding: 4px 8px;
+	font-style: italic;
+	border-radius: var(--radius-sm);
+}
+
+.info {
+	color: var(--color-text-secondary);
+}
+
+.success {
+	color: var(--color-success);
+	background-color: var(--color-success-bg);
+}
+
+.warning {
+	color: var(--color-text);
+	background-color: var(--color-accent);
+}

@@ -21,6 +21,10 @@
 	opacity: 0.55;
 }
 
+.guessed {
+	background-color: var(--color-success-bg);
+}
+
 .avatar {
 	flex-shrink: 0;
 	width: 40px;

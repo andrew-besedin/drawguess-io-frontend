@@ -8,16 +8,27 @@ interface PlayerListProps {
 	players: RoomPlayer[];
 	hostId: string;
 	myPlayerId: string;
+	drawerId?: string;
+	guessedPlayerIds?: string[];
 	renderActions?: (player: RoomPlayer) => ReactNode;
 }
 
-export function PlayerList({ players, hostId, myPlayerId, renderActions }: PlayerListProps) {
+export function PlayerList({
+	players,
+	hostId,
+	myPlayerId,
+	drawerId,
+	guessedPlayerIds = [],
+	renderActions,
+}: PlayerListProps) {
 	return (
 		<ul className={styles.list}>
 			{players.map((player) => (
 				<li
 					key={player.id}
-					className={`${styles.player} ${player.isConnected ? '' : styles.offline}`}
+					className={`${styles.player} ${player.isConnected ? '' : styles.offline} ${
+						guessedPlayerIds.includes(player.id) ? styles.guessed : ''
+					}`}
 				>
 					<Image src={avatarImage} alt="" className={styles.avatar} />
 					<div className={styles.info}>
@@ -25,6 +36,8 @@ export function PlayerList({ players, hostId, myPlayerId, renderActions }: Playe
 						<span className={styles.badges}>
 							{player.id === myPlayerId && <span className={styles.badge}>вы</span>}
 							{player.id === hostId && <span className={styles.badge}>хост</span>}
+							{player.id === drawerId && <span className={styles.badge}>рисует</span>}
+							{guessedPlayerIds.includes(player.id) && <span>✓ угадано</span>}
 							{!player.isConnected && <span>не в сети</span>}
 						</span>
 					</div>
