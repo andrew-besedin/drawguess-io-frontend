@@ -6,6 +6,7 @@ export type {
 } from './controller/room-session.controller';
 export { roomCodeSchema } from './model/room-code';
 export { useRoomStore } from './model/room.store';
+export { PlayerList } from './ui/PlayerList';
 export type {
 	FeedItem,
 	Game,

@@ -1,0 +1,29 @@
+.lobby {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+	width: 1040px;
+	max-width: 100%;
+
+	@media (max-width: 800px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.column {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+.players {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.title {
+	font-size: 22px;
+	font-weight: 700;
+}

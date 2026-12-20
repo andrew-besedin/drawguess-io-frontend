@@ -1,0 +1,62 @@
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.player {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 12px;
+	background-color: var(--color-surface);
+	border-radius: var(--radius-md);
+}
+
+.offline {
+	opacity: 0.55;
+}
+
+.avatar {
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+}
+
+.info {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.name {
+	overflow: hidden;
+	font-weight: 700;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.badges {
+	display: flex;
+	gap: 6px;
+	font-size: 14px;
+	color: var(--color-text-secondary);
+}
+
+.badge {
+	padding: 0 6px;
+	background-color: var(--color-accent);
+	border-radius: var(--radius-sm);
+	color: var(--color-text);
+}
+
+.score {
+	font-size: 20px;
+	font-weight: 700;
+}
