@@ -1,4 +1,6 @@
 import type {
+	DrawOperation,
+	DrawPoint,
 	GameResult,
 	Room,
 	RoomPlayer,
@@ -7,6 +9,7 @@ import type {
 	TurnResult,
 } from '../../model/types';
 import type {
+	DrawOperationDTO,
 	GameResultDTO,
 	RoomPlayerDTO,
 	RoomSettingsDTO,
@@ -14,6 +17,19 @@ import type {
 	TurnResultDTO,
 	TurnSnapshotDTO,
 } from '../dto/room-state.dto';
+
+export const toDrawPoint = ([x, y]: [number, number]): DrawPoint => [x, y];
+
+export const toDrawOperation = (dto: DrawOperationDTO): DrawOperation =>
+	dto.type === 'STROKE'
+		? {
+				type: 'STROKE',
+				tool: dto.tool,
+				color: dto.color,
+				size: dto.size,
+				points: dto.points.map(toDrawPoint),
+			}
+		: { type: 'FILL', point: toDrawPoint(dto.point), color: dto.color };
 
 export const toRoomSettings = (dto: RoomSettingsDTO): RoomSettings => ({
 	maxPlayers: dto.maxPlayers,

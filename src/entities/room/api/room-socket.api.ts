@@ -1,9 +1,18 @@
 import { z } from 'zod';
 import { ApiResponse, emitWithAck, onSocketEvent } from '@/shared/api';
 import type { RoomActions } from '../model/room.store';
-import type { Room } from '../model/types';
+import type {
+	DrawOperation,
+	DrawPoint,
+	FillOperation,
+	Room,
+	StrokeOperation,
+} from '../model/types';
 import {
 	chatMessageEventDTOSchema,
+	drawFillEventDTOSchema,
+	drawStrokePointsEventDTOSchema,
+	drawStrokeStartEventDTOSchema,
 	emptyEventDTOSchema,
 	gameFinishedEventDTOSchema,
 	gameStartedEventDTOSchema,
@@ -24,6 +33,8 @@ import {
 } from './dto/room-events.dto';
 import { roomStateDTOSchema } from './dto/room-state.dto';
 import {
+	toDrawOperation,
+	toDrawPoint,
 	toGameResult,
 	toRoom,
 	toRoomPlayer,
@@ -32,9 +43,15 @@ import {
 } from './mappers/room.mapper';
 
 export type RoomEventHandlers = Omit<RoomActions, 'setSnapshot' | 'reset'> & {
-	snapshot: (room: Room, serverNow: number) => void;
+	snapshot: (room: Room, serverNow: number, drawOperations: DrawOperation[]) => void;
 	kicked: () => void;
 	sessionReplaced: () => void;
+	drawStrokeStart: (stroke: StrokeOperation) => void;
+	drawStrokePoints: (points: DrawPoint[]) => void;
+	drawStrokeEnd: () => void;
+	drawFill: (fill: FillOperation) => void;
+	drawUndo: () => void;
+	drawClear: () => void;
 };
 
 const ackResultSchema = z.null();
@@ -51,8 +68,34 @@ export const roomSocketApi = {
 	subscribe(handlers: RoomEventHandlers): () => void {
 		const unsubscribers = [
 			onSocketEvent('room:state', roomStateDTOSchema, (dto) =>
-				handlers.snapshot(toRoom(dto), dto.serverNow),
+				handlers.snapshot(
+					toRoom(dto),
+					dto.serverNow,
+					dto.turn?.drawOperations.map(toDrawOperation) ?? [],
+				),
 			),
+			onSocketEvent('draw:stroke-start', drawStrokeStartEventDTOSchema, (dto) =>
+				handlers.drawStrokeStart({
+					type: 'STROKE',
+					tool: dto.tool,
+					color: dto.color,
+					size: dto.size,
+					points: dto.points.map(toDrawPoint),
+				}),
+			),
+			onSocketEvent('draw:stroke-points', drawStrokePointsEventDTOSchema, (dto) =>
+				handlers.drawStrokePoints(dto.points.map(toDrawPoint)),
+			),
+			onSocketEvent('draw:stroke-end', emptyEventDTOSchema, () => handlers.drawStrokeEnd()),
+			onSocketEvent('draw:fill', drawFillEventDTOSchema, (dto) =>
+				handlers.drawFill({
+					type: 'FILL',
+					point: toDrawPoint(dto.point),
+					color: dto.color,
+				}),
+			),
+			onSocketEvent('draw:undo', emptyEventDTOSchema, () => handlers.drawUndo()),
+			onSocketEvent('draw:clear', emptyEventDTOSchema, () => handlers.drawClear()),
 			onSocketEvent('room:kicked', roomCodeEventDTOSchema, () => handlers.kicked()),
 			onSocketEvent('room:session-replaced', roomCodeEventDTOSchema, () =>
 				handlers.sessionReplaced(),

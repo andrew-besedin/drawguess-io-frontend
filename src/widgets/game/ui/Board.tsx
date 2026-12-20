@@ -1,20 +1,20 @@
 'use client';
 
-import { Room } from '@/entities/room';
+import { DrawingCanvas, Room } from '@/entities/room';
 import { WordChoice } from '@/features/choose-word';
+import { DrawerBoard } from '@/features/draw';
 import styles from './Board.module.scss';
 import { TurnResults } from './TurnResults';
 
-function BoardContent({ room }: { room: Room }) {
+function BoardOverlay({ room }: { room: Room }) {
 	const { turn } = room;
-	const isDrawer = turn?.drawerId === room.myPlayerId;
 
 	if (room.state === 'TURN_RESULTS' && room.lastTurnResult) {
 		return <TurnResults room={room} result={room.lastTurnResult} />;
 	}
 
 	if (room.state === 'CHOOSING_WORD' && turn) {
-		if (isDrawer && turn.wordOptions) {
+		if (turn.drawerId === room.myPlayerId && turn.wordOptions) {
 			return <WordChoice options={turn.wordOptions} />;
 		}
 
@@ -24,17 +24,23 @@ function BoardContent({ room }: { room: Room }) {
 		return <p className={styles.hint}>{drawerName} выбирает слово…</p>;
 	}
 
-	return (
-		<p className={styles.hint}>
-			{isDrawer && turn?.word ? `Рисуйте: ${turn.word}` : 'Холст появится в части 5'}
-		</p>
-	);
+	return null;
 }
 
 export function Board({ room }: { room: Room }) {
+	const isDrawing = room.state === 'DRAWING' && room.turn?.drawerId === room.myPlayerId;
+
+	if (isDrawing) {
+		return <DrawerBoard />;
+	}
+
+	const overlay = <BoardOverlay room={room} />;
+	const hasOverlay = room.state === 'TURN_RESULTS' || room.state === 'CHOOSING_WORD';
+
 	return (
-		<div className={styles.board}>
-			<BoardContent room={room} />
+		<div className={styles.stage}>
+			<DrawingCanvas />
+			{hasOverlay && <div className={styles.overlay}>{overlay}</div>}
 		</div>
 	);
 }

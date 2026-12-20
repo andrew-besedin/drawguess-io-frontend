@@ -75,6 +75,26 @@ export interface Room {
 	resultsUntil: number | null;
 }
 
+export type DrawPoint = [number, number];
+
+export type DrawTool = 'BRUSH' | 'ERASER';
+
+export interface StrokeOperation {
+	type: 'STROKE';
+	tool: DrawTool;
+	color: string;
+	size: number;
+	points: DrawPoint[];
+}
+
+export interface FillOperation {
+	type: 'FILL';
+	point: DrawPoint;
+	color: string;
+}
+
+export type DrawOperation = StrokeOperation | FillOperation;
+
 export type PlayerLeaveReason = 'LEFT' | 'KICKED' | 'DISCONNECTED';
 
 export type FeedItem = { id: number } & (

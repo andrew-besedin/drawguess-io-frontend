@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { connectSocket, disconnectSocket, onSocketConnect, useSocketStatus } from '@/shared/api';
 import { ErrorMessages, getErrorMessage } from '@/shared/lib';
 import { roomSocketApi } from '../api/room-socket.api';
+import { drawingBoard } from '../model/drawing-board';
 import { useRoomStore } from '../model/room.store';
 
 export type RoomClosedReason =
@@ -70,9 +71,34 @@ export function useRoomSession(code: string) {
 
 		const unsubscribe = roomSocketApi.subscribe({
 			...actions,
-			snapshot: actions.setSnapshot,
+			snapshot: (room, serverNow, drawOperations) => {
+				actions.setSnapshot(room, serverNow);
+				drawingBoard.reset(drawOperations);
+			},
 			kicked: () => close('KICKED_FROM_ROOM'),
 			sessionReplaced: () => close('SESSION_REPLACED'),
+			turnChoosing: (params, serverNow) => {
+				drawingBoard.clear();
+				actions.turnChoosing(params, serverNow);
+			},
+			backToWaiting: () => {
+				drawingBoard.clear();
+				actions.backToWaiting();
+			},
+			gameAborted: () => {
+				drawingBoard.clear();
+				actions.gameAborted();
+			},
+			gameFinished: (results, resultsUntil, serverNow) => {
+				drawingBoard.clear();
+				actions.gameFinished(results, resultsUntil, serverNow);
+			},
+			drawStrokeStart: (stroke) => drawingBoard.startStroke(stroke),
+			drawStrokePoints: (points) => drawingBoard.addPoints(points),
+			drawStrokeEnd: () => drawingBoard.endStroke(),
+			drawFill: (fill) => drawingBoard.fill(fill),
+			drawUndo: () => drawingBoard.undo(),
+			drawClear: () => drawingBoard.clear(),
 		});
 		const unsubscribeConnect = onSocketConnect(() => void join());
 
@@ -89,6 +115,7 @@ export function useRoomSession(code: string) {
 			void roomSocketApi.leave();
 			disconnectSocket();
 			actions.reset();
+			drawingBoard.clear();
 		};
 	}, [code, actions, attempt]);
 
