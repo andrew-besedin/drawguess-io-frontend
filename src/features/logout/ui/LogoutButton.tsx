@@ -7,7 +7,12 @@ export function LogoutButton() {
 	const { mutate, isPending } = useLogout();
 
 	return (
-		<button type="button" className={styles.button} onClick={() => mutate()} disabled={isPending}>
+		<button
+			type="button"
+			className={styles.button}
+			onClick={() => mutate()}
+			disabled={isPending}
+		>
 			{isPending ? 'Выходим…' : 'Выйти'}
 		</button>
 	);

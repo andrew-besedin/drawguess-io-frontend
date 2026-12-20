@@ -1,0 +1,14 @@
+.divider {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--color-text-secondary);
+
+	&::before,
+	&::after {
+		content: '';
+		flex: 1;
+		height: 2px;
+		background-color: var(--color-accent);
+	}
+}

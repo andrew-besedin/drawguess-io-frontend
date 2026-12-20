@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { GoogleAuthError, GoogleSignInButton } from '@/features/google-auth';
 import { LoginForm } from '@/features/login';
-import { AuthLayout } from '@/shared/ui';
+import { AuthLayout, Divider } from '@/shared/ui';
 import styles from './LoginPage.module.scss';
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export async function LoginPage({ searchParams }: LoginPageProps) {
 			<GoogleAuthError code={typeof error === 'string' ? error : null} />
 			<LoginForm />
 			<div className={styles.alternatives}>
-				<p className={styles.divider}>или</p>
+				<Divider>или</Divider>
 				<GoogleSignInButton />
 			</div>
 		</AuthLayout>
