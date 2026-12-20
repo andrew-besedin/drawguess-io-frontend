@@ -74,7 +74,13 @@ function getSocket(): Socket {
 		return socket;
 	}
 
-	socket = io({ autoConnect: false, reconnection: false, withCredentials: true });
+	socket = io({
+		autoConnect: false,
+		reconnection: false,
+		withCredentials: true,
+		transports: ['websocket', 'polling'],
+		tryAllTransports: true,
+	});
 
 	socket.on('connect', () => {
 		attempt = 0;
