@@ -1,7 +1,5 @@
-'use client';
-
 import Link from 'next/link';
-import { LeaderboardSort, useLeaderboard } from '@/entities/user';
+import { LeaderboardSort, leaderboardController } from '@/entities/user';
 import { Card, CardTitle, TextLink } from '@/shared/ui';
 import styles from './LeaderboardPage.module.scss';
 
@@ -15,16 +13,8 @@ interface LeaderboardTableProps {
 	page: number;
 }
 
-export function LeaderboardTable({ sort, page }: LeaderboardTableProps) {
-	const { data, isPlaceholderData } = useLeaderboard(sort, page);
-
-	if (!data) {
-		return (
-			<Card role="status">
-				<CardTitle>Загрузка…</CardTitle>
-			</Card>
-		);
-	}
+export async function LeaderboardTable({ sort, page }: LeaderboardTableProps) {
+	const data = await leaderboardController(sort, page);
 
 	if (data.status === 'error') {
 		return (
@@ -49,7 +39,7 @@ export function LeaderboardTable({ sort, page }: LeaderboardTableProps) {
 	}
 
 	return (
-		<div className={`${styles.tableWrap} ${isPlaceholderData ? styles.stale : ''}`}>
+		<div className={styles.tableWrap}>
 			<table className={styles.table}>
 				<thead>
 					<tr>

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { LeaderboardSort } from '@/entities/user';
 import { Header } from '@/widgets/header';
-import { BackLink } from '@/shared/ui';
+import { BackLink, Card, CardTitle } from '@/shared/ui';
 import styles from './LeaderboardPage.module.scss';
 import { LeaderboardTable } from './LeaderboardTable';
 
@@ -45,7 +46,16 @@ export async function LeaderboardPage({ searchParams }: LeaderboardPageProps) {
 						</Link>
 					))}
 				</nav>
-				<LeaderboardTable sort={sort} page={page} />
+				<Suspense
+					key={`${sort}-${page}`}
+					fallback={
+						<Card role="status">
+							<CardTitle>Загрузка…</CardTitle>
+						</Card>
+					}
+				>
+					<LeaderboardTable sort={sort} page={page} />
+				</Suspense>
 			</main>
 		</>
 	);

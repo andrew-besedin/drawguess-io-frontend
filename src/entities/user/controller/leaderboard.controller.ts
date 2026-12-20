@@ -1,4 +1,3 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { getErrorMessage } from '@/shared/lib';
 import { userApi } from '../api/user.api';
 import type { LeaderboardEntry, LeaderboardSort } from '../model/types';
@@ -29,12 +28,4 @@ export async function leaderboardController(
 		hasPrevious: page > 0,
 		hasNext: res.result.entries.length === LEADERBOARD_PAGE_SIZE,
 	};
-}
-
-export function useLeaderboard(sortBy: LeaderboardSort, page: number) {
-	return useQuery({
-		queryKey: ['leaderboard', sortBy, page],
-		queryFn: () => leaderboardController(sortBy, page),
-		placeholderData: keepPreviousData,
-	});
 }

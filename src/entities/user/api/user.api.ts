@@ -1,4 +1,4 @@
-import { ApiResponse, http } from '@/shared/api';
+import { ApiResponse, http, serverGet } from '@/shared/api';
 import type { LeaderboardPage, UserProfile } from '../model/types';
 import {
 	GetLeaderboardRequestDTO,
@@ -6,6 +6,8 @@ import {
 } from './dto/get-leaderboard.dto';
 import { getUserProfileResponseDTOSchema } from './dto/get-user-profile.dto';
 import { toLeaderboardPage, toUserProfile } from './mappers/user.mapper';
+
+const LEADERBOARD_REVALIDATE_SECONDS = 30;
 
 export const userApi = {
 	async getProfile(name: string): Promise<ApiResponse<UserProfile>> {
@@ -27,7 +29,9 @@ export const userApi = {
 			limit: String(dto.limit),
 			offset: String(dto.offset),
 		});
-		const res = await http.get(`/leaderboard?${query}`, getLeaderboardResponseDTOSchema);
+		const res = await serverGet(`/leaderboard?${query}`, getLeaderboardResponseDTOSchema, {
+			revalidate: LEADERBOARD_REVALIDATE_SECONDS,
+		});
 
 		if (!res.success) {
 			return res;

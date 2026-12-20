@@ -4,6 +4,9 @@ services:
         container_name: drawguess_frontend
         restart: unless-stopped
 
+        environment:
+            API_INTERNAL_URL: http://drawguess_backend:3000/api/v1
+
         networks:
             - drawguess_backend
 
