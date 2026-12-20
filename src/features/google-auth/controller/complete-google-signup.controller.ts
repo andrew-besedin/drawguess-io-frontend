@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { sessionQueryKey } from '@/entities/session';
+import { DISPLAY_NAME_HINT, sessionQueryKey } from '@/entities/session';
 import { ErrorMessages, getErrorMessage } from '@/shared/lib';
 import { googleAuthService } from '../service/google-auth.service';
 
@@ -10,7 +10,7 @@ export type CompleteGoogleSignupControllerDTO =
 	| { status: 'error'; displayNameError: string | null; formError: string | null };
 
 const DISPLAY_NAME_ERRORS: ErrorMessages = {
-	INVALID_DISPLAY_NAME: 'От 2 до 20 символов: буквы, цифры, «_», «.», «-» и одиночные пробелы',
+	INVALID_DISPLAY_NAME: DISPLAY_NAME_HINT,
 	DISPLAY_NAME_TAKEN: 'Это имя уже занято',
 };
 

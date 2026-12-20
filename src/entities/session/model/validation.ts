@@ -14,4 +14,7 @@ export const displayNameSchema = z
 	.max(20)
 	.regex(/^[\p{L}\p{N}_.-]+(?: [\p{L}\p{N}_.-]+)*$/u);
 
+export const DISPLAY_NAME_HINT =
+	'От 2 до 20 символов: буквы, цифры, «_», «.», «-» и одиночные пробелы';
+
 export const passwordSchema = z.string().min(8).refine(fitsPasswordBytes);

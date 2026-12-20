@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { DISPLAY_NAME_HINT } from '@/entities/session';
 import { getErrorMessage } from '@/shared/lib';
 import type { RegisterField, RegisterForm } from '../model/register-form';
 import { registerService } from '../service/register.service';
@@ -12,10 +13,7 @@ export type RegisterControllerDTO =
 const REGISTER_ERRORS: Record<string, { field: RegisterField; message: string }> = {
 	INVALID_EMAIL: { field: 'email', message: 'Введите корректный адрес почты' },
 	EMAIL_TAKEN: { field: 'email', message: 'Эта почта уже зарегистрирована' },
-	INVALID_DISPLAY_NAME: {
-		field: 'displayName',
-		message: 'От 2 до 20 символов: буквы, цифры, «_», «.», «-» и одиночные пробелы',
-	},
+	INVALID_DISPLAY_NAME: { field: 'displayName', message: DISPLAY_NAME_HINT },
 	DISPLAY_NAME_TAKEN: { field: 'displayName', message: 'Это имя уже занято' },
 	INVALID_PASSWORD: {
 		field: 'password',
