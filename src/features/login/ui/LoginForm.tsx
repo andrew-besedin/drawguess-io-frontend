@@ -8,7 +8,7 @@ import type { LoginField, LoginForm as LoginFormValues } from '../model/login-fo
 
 const INITIAL_FORM: LoginFormValues = { email: '', password: '' };
 
-export function LoginForm() {
+export function LoginForm({ redirectTo }: { redirectTo: string | null }) {
 	const router = useRouter();
 	const [form, setForm] = useState(INITIAL_FORM);
 	const { mutate, isPending, data } = useLogin();
@@ -24,7 +24,7 @@ export function LoginForm() {
 		mutate(form, {
 			onSuccess: (result) => {
 				if (result.status === 'success') {
-					router.replace('/');
+					router.replace(redirectTo ?? '/');
 				}
 			},
 		});

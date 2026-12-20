@@ -7,7 +7,7 @@ export { Divider } from './divider/Divider';
 export { Form, FormError, FormFooter } from './form/Form';
 export { Input } from './input/Input';
 export { Logo } from './logo/Logo';
-export { AuthLayout } from './page/AuthLayout';
+export { CenteredLayout } from './centered-layout/CenteredLayout';
 export { Select } from './select/Select';
 export type { SelectOption } from './select/Select';
 export { TextLink } from './text-link/TextLink';

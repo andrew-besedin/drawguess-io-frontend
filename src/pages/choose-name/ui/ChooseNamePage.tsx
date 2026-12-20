@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ChooseNameForm } from '@/features/google-auth';
-import { AuthLayout } from '@/shared/ui';
+import { CenteredLayout } from '@/shared/ui';
 
 export const metadata: Metadata = {
 	title: 'Выбор имени — DrawGuess.io',
@@ -14,10 +14,10 @@ export async function ChooseNamePage({ searchParams }: ChooseNamePageProps) {
 	const { suggestedName } = await searchParams;
 
 	return (
-		<AuthLayout title="Выбор имени">
+		<CenteredLayout title="Выбор имени">
 			<ChooseNameForm
 				suggestedName={typeof suggestedName === 'string' ? suggestedName : ''}
 			/>
-		</AuthLayout>
+		</CenteredLayout>
 	);
 }

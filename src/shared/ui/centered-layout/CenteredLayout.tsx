@@ -1,13 +1,13 @@
 import { ReactNode } from 'react';
 import { Logo } from '../logo/Logo';
-import styles from './AuthLayout.module.scss';
+import styles from './CenteredLayout.module.scss';
 
-interface AuthLayoutProps {
+interface CenteredLayoutProps {
 	title?: string;
 	children: ReactNode;
 }
 
-export function AuthLayout({ title, children }: AuthLayoutProps) {
+export function CenteredLayout({ title, children }: CenteredLayoutProps) {
 	return (
 		<main className={styles.page}>
 			<Logo />

@@ -3,6 +3,7 @@
 import { useSession } from '@/entities/session';
 import { GuestLoginForm } from '@/features/guest-login';
 import { RoomSession } from '@/widgets/room';
+import { withRedirect } from '@/shared/lib';
 import { Button, Card, CardTitle, FormFooter, TextLink } from '@/shared/ui';
 import { RoomContent } from './RoomContent';
 
@@ -35,7 +36,8 @@ export function RoomScreen({ code }: { code: string }) {
 					<p>Как тебя зовут?</p>
 					<GuestLoginForm />
 					<FormFooter>
-						Есть аккаунт? <TextLink href="/login">Войти</TextLink> ·{' '}
+						Есть аккаунт?{' '}
+						<TextLink href={withRedirect('/login', `/room/${code}`)}>Войти</TextLink> ·{' '}
 						<TextLink href="/register">Зарегистрироваться</TextLink>
 					</FormFooter>
 				</Card>

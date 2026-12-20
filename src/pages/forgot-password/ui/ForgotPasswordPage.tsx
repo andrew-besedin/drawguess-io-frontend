@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ForgotPasswordForm } from '@/features/password-reset';
-import { AuthLayout } from '@/shared/ui';
+import { CenteredLayout } from '@/shared/ui';
 
 export const metadata: Metadata = {
 	title: 'Восстановление пароля — DrawGuess.io',
@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export function ForgotPasswordPage() {
 	return (
-		<AuthLayout title="Восстановление пароля">
+		<CenteredLayout title="Восстановление пароля">
 			<ForgotPasswordForm />
-		</AuthLayout>
+		</CenteredLayout>
 	);
 }

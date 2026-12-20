@@ -2,6 +2,7 @@
 
 import { ReactNode } from 'react';
 import { RoomClosedReason, useRoomSession } from '@/entities/room';
+import { withRedirect } from '@/shared/lib';
 import { Button, Card, CardTitle, TextLink } from '@/shared/ui';
 import styles from './RoomSession.module.scss';
 
@@ -40,7 +41,9 @@ export function RoomSession({ code, children }: RoomSessionProps) {
 						{session.reason === 'replaced' ? 'Играть здесь' : 'Попробовать снова'}
 					</Button>
 				)}
-				{session.reason === 'unauthorized' && <TextLink href="/login">Войти</TextLink>}
+				{session.reason === 'unauthorized' && (
+					<TextLink href={withRedirect('/login', `/room/${code}`)}>Войти</TextLink>
+				)}
 				<TextLink href="/">На главную</TextLink>
 			</Card>
 		);

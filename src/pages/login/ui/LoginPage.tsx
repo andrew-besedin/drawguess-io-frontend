@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { GoogleAuthError, GoogleSignInButton } from '@/features/google-auth';
 import { LoginForm } from '@/features/login';
-import { AuthLayout, Divider } from '@/shared/ui';
+import { getSafeRedirectPath } from '@/shared/lib';
+import { CenteredLayout, Divider } from '@/shared/ui';
 import styles from './LoginPage.module.scss';
 
 export const metadata: Metadata = {
@@ -9,20 +10,20 @@ export const metadata: Metadata = {
 };
 
 interface LoginPageProps {
-	searchParams: Promise<{ error?: string | string[] }>;
+	searchParams: Promise<{ error?: string | string[]; next?: string | string[] }>;
 }
 
 export async function LoginPage({ searchParams }: LoginPageProps) {
-	const { error } = await searchParams;
+	const { error, next } = await searchParams;
 
 	return (
-		<AuthLayout>
+		<CenteredLayout>
 			<GoogleAuthError code={typeof error === 'string' ? error : null} />
-			<LoginForm />
+			<LoginForm redirectTo={getSafeRedirectPath(next)} />
 			<div className={styles.alternatives}>
 				<Divider>или</Divider>
 				<GoogleSignInButton />
 			</div>
-		</AuthLayout>
+		</CenteredLayout>
 	);
 }

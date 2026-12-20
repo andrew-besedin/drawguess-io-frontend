@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { RegisterForm } from '@/features/register';
-import { AuthLayout } from '@/shared/ui';
+import { CenteredLayout } from '@/shared/ui';
 
 export const metadata: Metadata = {
 	title: 'Регистрация — DrawGuess.io',
@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export function RegisterPage() {
 	return (
-		<AuthLayout>
+		<CenteredLayout>
 			<RegisterForm />
-		</AuthLayout>
+		</CenteredLayout>
 	);
 }

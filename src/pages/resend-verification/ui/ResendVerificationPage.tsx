@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ResendVerificationForm } from '@/features/resend-verification';
-import { AuthLayout } from '@/shared/ui';
+import { CenteredLayout } from '@/shared/ui';
 
 export const metadata: Metadata = {
 	title: 'Повторное подтверждение почты — DrawGuess.io',
@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export function ResendVerificationPage() {
 	return (
-		<AuthLayout title="Повторное подтверждение почты">
+		<CenteredLayout title="Повторное подтверждение почты">
 			<ResendVerificationForm />
-		</AuthLayout>
+		</CenteredLayout>
 	);
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Header } from '@/widgets/header';
-import { AuthLayout } from '@/shared/ui';
+import { CenteredLayout } from '@/shared/ui';
 import { HomeActions } from './HomeActions';
 
 export const metadata: Metadata = {
@@ -11,9 +11,9 @@ export function HomePage() {
 	return (
 		<>
 			<Header />
-			<AuthLayout>
+			<CenteredLayout>
 				<HomeActions />
-			</AuthLayout>
+			</CenteredLayout>
 		</>
 	);
 }
