@@ -44,7 +44,7 @@ export async function LeaderboardTable({ sort, page }: LeaderboardTableProps) {
 				<thead>
 					<tr>
 						<th className={styles.place}>Место</th>
-						<th>Игрок</th>
+						<th className={styles.player}>Игрок</th>
 						<th className={sort === 'SCORE' ? styles.sorted : ''}>Очки</th>
 						<th className={sort === 'WINS' ? styles.sorted : ''}>Победы</th>
 						<th>Игры</th>
